@@ -33,16 +33,6 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-    - name: Setup Environment (RootHide)
-      run: |
-        echo "THEOS=$HOME/theos-roothide" >> $GITHUB_ENV
-
-    - name: Setup Theos (RootHide)
-      run: |
-        bash -c "$(curl -fsSL https://raw.githubusercontent.com/owngoal-dev/theos-roothide/refs/heads/master/bin/install-theos)"
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
     - name: Checkout
       uses: actions/checkout@v4
 
@@ -54,11 +44,6 @@ jobs:
     - name: Build (arm64)
       run: |
         source devkit/rootless.sh
-        make package
-
-    - name: Build (arm64e)
-      run: |
-        source devkit/roothide.sh
         make package
 
     - name: Collect dSYMs
